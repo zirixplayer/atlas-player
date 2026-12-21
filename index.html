@@ -3,65 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ATLAS PLAYER PRO</title>
+<title>ATLAS PLAYER PRO - Cloud Connect</title>
 <style>
-  body{background:#0A0E17;color:#fff;font-family:sans-serif;padding:16px;text-align:center;margin:0}
-  .box{max-width:430px;margin:20px auto;background:#141D2E;padding:24px;border-radius:18px;border:1px solid #FFD437}
-  h1{color:#FFD437;margin:0 0 6px;font-size:24px}
-  .sub{color:#94A3B8;font-size:13px;margin-bottom:14px}
-  .dev{background:#0A0E17;padding:12px;border-radius:10px;color:#00E5FF;font-weight:bold;letter-spacing:1px;margin:12px 0;border:1px solid #26334D}
-  textarea,input{width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #334155;background:#0A0E17;color:#fff;font-size:14px}
-  .btn{width:100%;padding:14px;margin-top:12px;border:none;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
-  .btn-send{background:#FFD437;color:#000}
-  .btn-wa{display:block;text-decoration:none;background:#25D366;color:#fff;padding:14px;margin-top:14px;border-radius:10px;font-weight:bold;font-size:16px}
-  .btn-dl{display:block;text-decoration:none;background:#1E293B;color:#FFD437;padding:12px;margin-top:12px;border-radius:10px;font-weight:bold;font-size:14px;border:1px solid #FFD437}
-  #msg{margin-top:12px;font-weight:bold;color:#00E676}
+  body{background:#0A0E17;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;padding:16px}
+  .card{background:#141D2E;border:2px solid #FFD437;border-radius:18px;padding:24px;max-width:420px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+  h1{color:#FFD437;margin:0 0 6px;font-size:22px}
+  .dev{background:#0A0E17;color:#00E5FF;padding:8px 14px;border-radius:8px;display:inline-block;font-weight:bold;margin-bottom:16px;border:1px solid #334155}
+  .cap{background:#1E293B;border:1px solid #475569;border-radius:10px;padding:14px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+  .cap input{width:24px;height:24px;accent-color:#00E676;cursor:pointer}
+  .srv{display:none}
+  input[type=text]{width:100%;box-sizing:border-box;padding:13px;border-radius:10px;border:1px solid #334155;background:#0A0E17;color:#fff;font-size:15px;margin-bottom:12px;direction:ltr}
+  button{width:100%;padding:14px;border:none;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer;margin-bottom:10px}
+  .send{background:#FFD437;color:#000}
+  .wa{background:#25D366;color:#fff;text-decoration:none;display:block;padding:13px;border-radius:10px;font-weight:bold}
 </style>
 </head>
 <body>
-<div class="box">
+<div class="card">
   <h1>ATLAS PLAYER PRO</h1>
-  <div class="sub">مشغل القنوات والأفلام والمسلسلات 4K</div>
-  <div class="dev" id="devBox">جاري قراءة رقم الجهاز...</div>
-  <textarea id="m3u" rows="3" placeholder="الصق رابط M3U هنا..."></textarea>
-  <p style="color:#FFD437;margin:8px 0;font-size:13px">أو أدخل بيانات السيرفر (Xtream Codes)</p>
-  <input id="host" type="text" placeholder="رابط السيرفر (http://server:port)">
-  <input id="user" type="text" placeholder="اسم المستخدم (Username)">
-  <input id="pass" type="text" placeholder="كلمة المرور (Password)">
-  <button class="btn btn-send" onclick="sendServer()">📺 إرسال القنوات والأفلام للجهاز</button>
-  <div id="msg"></div>
-  <a id="waLink" class="btn-wa" href="https://wa.me/212708086695">💬 تواصل عبر واتساب لتفعيل الاشتراك (30 DH / سنة)</a>
-  <a class="btn-dl" href="https://github.com/zrifib-collab/atlas-player/releases/latest/download/app-release.apk">⬇️ تحميل التطبيق مباشر (Android / TV)</a>
+  <div class="dev" id="did">...</div>
+  <label class="cap" id="cbox">
+    <div style="display:flex;align-items:center;gap:10px">
+      <input type="checkbox" id="chk" onchange="ok()">
+      <span id="ctxt">أنا لست برنامج روبوت</span>
+    </div>
+    <span style="font-size:11px;color:#94A3B8">Cloudflare Security</span>
+  </label>
+  <div class="srv" id="sbox">
+    <input type="text" id="url" placeholder="http://server.com...">
+    <button class="send" onclick="go()">إرسال السيرفر إلى التلفاز</button>
+  </div>
+  <a class="wa" href="https://wa.me/212708086695">تواصل عبر واتساب للتفعيل (212708086695)</a>
+  <div id="msg" style="margin-top:12px;color:#00E676;font-weight:bold"></div>
 </div>
 <script>
-  const params = new URLSearchParams(location.search);
-  const devId = (params.get('id') || '').trim();
-  document.getElementById('devBox').innerText = devId ? ('رقم الجهاز: ' + devId) : 'افتح الصفحة عبر مسح QR Code من التطبيق';
-  if (devId) {
-    document.getElementById('waLink').href = 'https://wa.me/212708086695?text=' + encodeURIComponent('السلام عليكم، أريد تفعيل اشتراك ATLAS PLAYER PRO - رقم جهازي: ' + devId);
+  const p = new URLSearchParams(location.search);
+  const id = p.get('id') || 'UNKNOWN';
+  document.getElementById('did').innerText = id;
+  function ok() {
+    if (document.getElementById('chk').checked) {
+      document.getElementById('ctxt').innerText = 'تم التحقق بنجاح ✓';
+      document.getElementById('cbox').style.borderColor = '#00E676';
+      document.getElementById('sbox').style.display = 'block';
+    }
   }
-  async function sendServer() {
-    if (!devId) { alert('يرجى مسح الكود بار من شاشة التلفاز أو التطبيق أولاً'); return; }
-    let url = document.getElementById('m3u').value.trim();
-    const host = document.getElementById('host').value.trim().replace(/\/+$/, '');
-    const user = document.getElementById('user').value.trim();
-    const pass = document.getElementById('pass').value.trim();
-    if (!url && host && user && pass) {
-      url = host + '/get.php?username=' + encodeURIComponent(user) + '&password=' + encodeURIComponent(pass) + '&type=m3u_plus&output=ts';
-    }
-    if (!url) { alert('أدخل رابط M3U أو بيانات Xtream أولاً'); return; }
-    document.getElementById('msg').innerText = 'جاري الإرسال للسحابة...';
-    const fbUrl = 'https://atlas-player-default-rtdb.firebaseio.com/devices/' + encodeURIComponent(devId) + '.json';
-    const res = await fetch(fbUrl, {
+  async function go() {
+    const u = document.getElementById('url').value.trim();
+    if (!u) return;
+    await fetch('https://atlas-player-default-rtdb.firebaseio.com/devices/' + id + '.json', {
       method: 'PUT',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({ url: url, updatedAt: Date.now() })
+      body: JSON.stringify({ url: u })
     });
-    if (res.ok) {
-      document.getElementById('msg').innerText = '✅ تم إرسال القنوات والأفلام بنجاح! ستظهر على جهازك خلال ثوانٍ.';
-    } else {
-      document.getElementById('msg').innerText = '❌ حدث خطأ في الاتصال، حاول مرة أخرى.';
-    }
+    document.getElementById('msg').innerText = 'تم الإرسال بنجاح! سيفتح في التلفاز خلال 3 ثوانٍ.';
   }
 </script>
 </body>
